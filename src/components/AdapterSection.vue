@@ -133,12 +133,11 @@ const abilityKeys = ['llm', 'tts', 'stt', 'image', 'selfie']
   border: 1px solid var(--border);
   font-size: 13.5px;
   color: var(--text-dim);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .abilities li:hover {
   color: var(--text);
-  border-color: rgba(56, 189, 248, 0.45);
 }
 
 @media (max-width: 960px) {
