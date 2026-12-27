@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowUpRight, Check, ChevronDown, Globe, Menu, X } from '@lucide/vue'
+import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Star, X } from '@lucide/vue'
 import { LINKS } from '../links.js'
 import { SUPPORTED_LOCALES, setLocale } from '../i18n/index.js'
 
@@ -10,6 +10,8 @@ const { t, locale } = useI18n()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 const langOpen = ref(false)
+const githubStars = ref(null)
+const githubStarLabel = computed(() => githubStars.value?.toLocaleString(locale.value))
 
 const navItems = computed(() => [
   { label: t('nav.features'), href: '#features' },
@@ -37,8 +39,28 @@ function onDocClick(e) {
   if (!e.target.closest('.lang')) langOpen.value = false
 }
 
+async function loadGithubStars() {
+  try {
+    const repoPath = new URL(LINKS.github).pathname
+    const response = await fetch(`https://api.github.com/repos${repoPath}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!response.ok) throw new Error(`GitHub API returned HTTP ${response.status}`)
+
+    const { stargazers_count: count } = await response.json()
+    if (!Number.isSafeInteger(count) || count < 0) {
+      throw new Error('GitHub API returned an invalid Star count')
+    }
+    githubStars.value = count
+  } catch (error) {
+    console.warn('Could not load KiraAI GitHub stars', error)
+  }
+}
+
 onMounted(() => {
   onScroll()
+  void loadGithubStars()
   window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('click', onDocClick)
 })
@@ -86,11 +108,18 @@ onUnmounted(() => {
           </ul>
         </div>
 
-        <a :href="LINKS.github" target="_blank" rel="noopener" class="btn btn-ghost gh-btn">
+        <a
+          :href="LINKS.github"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-ghost gh-btn"
+          :aria-label="githubStarLabel !== undefined ? t('nav.githubStars', { count: githubStarLabel }) : undefined"
+        >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
           </svg>
-          GitHub
+          <Star v-if="githubStarLabel !== undefined" class="gh-star" :size="16" aria-hidden="true" />
+          {{ githubStarLabel ?? 'GitHub' }}
         </a>
       </nav>
 
@@ -254,6 +283,11 @@ onUnmounted(() => {
 .gh-btn {
   padding: 8px 18px;
   font-size: 14px;
+}
+
+.gh-btn:hover .gh-star {
+  color: #d29922;
+  fill: currentColor;
 }
 
 .menu-btn {

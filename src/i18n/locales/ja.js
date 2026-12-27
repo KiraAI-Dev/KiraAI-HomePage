@@ -6,6 +6,7 @@ export default {
   },
   docs_url: 'https://docs.kira-ai.top/',
   nav: {
+    githubStars: 'GitHub · スター {count}',
     features: '特徴',
     adapters: 'アダプター',
     quickstart: 'クイックスタート',

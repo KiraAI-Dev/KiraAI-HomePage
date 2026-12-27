@@ -6,6 +6,7 @@ export default {
   },
   docs_url: 'https://docs.kira-ai.top/zh/',
   nav: {
+    githubStars: 'GitHub · {count} 个 Star',
     features: '特性',
     adapters: '平台适配',
     quickstart: '快速开始',
