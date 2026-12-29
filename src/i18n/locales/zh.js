@@ -19,7 +19,7 @@ export default {
     title1: '打造属于你的',
     title2: 'AI 数字生命',
     subtitle:
-      'KiraAI 是一个模块化、多平台的 AI 数字生命项目，以数字生命中心为核心，连接各类 AI 模型与聊天平台 —— 让拟人化的 AI 伙伴出现在你常用的每一个角落。',
+      'KiraAI 是一个模块化、多平台的 AI 数字生命项目，让拟人化的 AI 伙伴出现在你常用的每一个角落。',
     ctaStart: '快速开始',
     ctaDocs: '阅读文档',
     metaBackend: '后端引擎',
@@ -84,7 +84,7 @@ export default {
       },
     },
     title: '为「数字生命」而生的架构',
-    desc: '以数字生命中心（Digital Life Hub）为核心，模型、平台与能力皆为可插拔模块，自由组合出你想要的 AI 伙伴。',
+    desc: '自由组合模型、平台适配器和插件，打造拥有独特个性与技能的 AI 伙伴。',
     items: {
       webui: {
         tab: '管理界面',
@@ -117,7 +117,7 @@ export default {
   },
   adapters: {
     title: '一个数字生命，活跃在所有平台',
-    desc: '适配器（Adapter）将数字生命中心与各大聊天平台连接起来。挂载多个适配器，你的 AI 伙伴便可以同时出现在不同平台，与不同的人对话。',
+    desc: '通过适配器将 KiraAI 接入多个聊天平台，让你的 AI 伙伴可以同时在不同平台与人交流。',
     soon: 'Coming',
     items: {
       qq: '国内最活跃的社交平台',

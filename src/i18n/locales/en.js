@@ -19,7 +19,7 @@ export default {
     title1: 'Build Your Own',
     title2: 'AI Digital Life',
     subtitle:
-      'KiraAI is a modular, multi-platform AI digital life project. Built around a Digital Life Hub, it connects AI models with chat platforms — bringing a lifelike AI companion to every corner of your daily life.',
+      'KiraAI is a modular, multi-platform project that brings a lifelike AI companion to every corner of your daily life.',
     ctaStart: 'Get Started',
     ctaDocs: 'Read the Docs',
     metaBackend: 'Backend engine',
@@ -84,7 +84,7 @@ export default {
       },
     },
     title: 'An Architecture Born for Digital Life',
-    desc: 'With the Digital Life Hub at its core, models, platforms and abilities are all pluggable modules — mix and match to shape the AI companion you want.',
+    desc: 'Mix and match models, platform adapters, and plugins to create an AI companion with a unique personality and skills.',
     items: {
       webui: {
         tab: 'Web UI',
@@ -117,7 +117,7 @@ export default {
   },
   adapters: {
     title: 'One Digital Life, Active on Every Platform',
-    desc: 'Adapters connect the Digital Life Hub to major chat platforms. Mount several of them and your AI companion can talk with different people on different platforms — simultaneously.',
+    desc: 'Adapters connect KiraAI to multiple chat platforms so your AI companion can talk to people on different platforms at the same time.',
     soon: 'Coming',
     items: {
       qq: "China's most active social platform",
