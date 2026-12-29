@@ -16,7 +16,7 @@ const channels = computed(() => [
 <template>
   <section id="community" class="section">
     <div class="container">
-      <div class="cta-panel reveal">
+      <div v-reveal class="cta-panel reveal">
         <div class="panel-glow"></div>
         <h2 class="section-title">{{ t('community.title') }}</h2>
         <p class="section-desc center">{{ t('community.desc') }}</p>

@@ -18,7 +18,7 @@ const abilityKeys = ['llm', 'tts', 'stt', 'image', 'selfie']
 <template>
   <section id="adapters" class="section alt">
     <div class="container">
-      <div class="reveal">
+      <div v-reveal class="reveal">
         <span class="section-tag">Adapters</span>
         <h2 class="section-title">{{ t('adapters.title') }}</h2>
         <p class="section-desc">{{ t('adapters.desc') }}</p>
@@ -28,6 +28,7 @@ const abilityKeys = ['llm', 'tts', 'stt', 'image', 'selfie']
         <article
           v-for="(a, i) in adapters"
           :key="a.key"
+          v-reveal
           class="card adapter reveal"
           :style="{ transitionDelay: (i % 3) * 0.08 + 's' }"
         >
@@ -39,7 +40,7 @@ const abilityKeys = ['llm', 'tts', 'stt', 'image', 'selfie']
         </article>
       </div>
 
-      <div class="abilities reveal">
+      <div v-reveal class="abilities reveal">
         <span class="abilities-label">{{ t('adapters.abilitiesLabel') }}</span>
         <ul>
           <li v-for="k in abilityKeys" :key="k">{{ t(`adapters.abilities.${k}`) }}</li>

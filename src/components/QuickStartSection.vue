@@ -14,7 +14,7 @@ const stepKeys = [
 <template>
   <section id="quickstart" class="section">
     <div class="container qs">
-      <div class="qs-left reveal">
+      <div v-reveal class="qs-left reveal">
         <span class="section-tag">Quick Start</span>
         <h2 class="section-title">{{ t('quickstart.title') }}</h2>
         <p class="section-desc">{{ t('quickstart.desc') }}</p>
@@ -35,7 +35,7 @@ const stepKeys = [
         </a>
       </div>
 
-      <div class="launcher card reveal">
+      <div v-reveal class="launcher card reveal">
         <div class="launcher-header">
           <img src="/favicon.svg" alt="" width="48" height="48" />
           <h3>KiraAI Launcher</h3>
