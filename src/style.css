@@ -156,14 +156,14 @@ a {
 
 /* ---------- reveal on scroll ---------- */
 .reveal {
-  opacity: 0;
-  transform: translateY(26px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending] {
+    opacity: 0;
+    transform: translateY(26px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
