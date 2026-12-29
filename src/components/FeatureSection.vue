@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import FeaturePreview from './FeaturePreview.vue'
+import { LINKS } from '../links'
 import { useI18n } from 'vue-i18n'
 import { ArrowUpRight, BrainCircuit, MessagesSquare, Monitor, Plug, Puzzle } from '@lucide/vue'
 
@@ -10,7 +11,7 @@ const features = [
   { key: 'webui', icon: Monitor },
   { key: 'provider', icon: BrainCircuit, guide: 'development/providers.html' },
   { key: 'message', icon: MessagesSquare },
-  { key: 'plugin', icon: Puzzle },
+  { key: 'plugin', icon: Puzzle, href: LINKS.plugins, action: 'community.channels.plugins.action' },
   { key: 'adapter', icon: Plug, guide: 'development/adapters.html' },
 ]
 
@@ -71,13 +72,13 @@ function navigate(event) {
             <h3>{{ t(`features.items.${feature.key}.title`) }}</h3>
             <p>{{ t(`features.items.${feature.key}.desc`) }}</p>
             <a
-              v-if="feature.guide"
+              v-if="feature.guide || feature.href"
               class="feature-guide"
-              :href="t('docs_url') + feature.guide"
+              :href="feature.href || t('docs_url') + feature.guide"
               target="_blank"
               rel="noopener"
             >
-              {{ t(`features.items.${feature.key}.guide`) }}
+              {{ t(feature.action || `features.items.${feature.key}.guide`) }}
               <ArrowUpRight :size="17" aria-hidden="true" />
             </a>
           </div>

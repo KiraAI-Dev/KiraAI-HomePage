@@ -4,10 +4,11 @@ import { useI18n } from 'vue-i18n'
 import {
   AtSign, AudioLines, Bell, BookOpen, Braces, ChevronDown, Clock, Cpu, Download,
   FileText, Film, Forward, Image, Link, Link2,
-  LogOut, MessageCircleMore, Pencil, Plus, Presentation, Puzzle, Settings,
+  AlarmClock, ArrowUpRight, CodeXml, Globe, LogOut, MessageCircleMore, Phone, Presentation, Puzzle,
   Pointer, Reply, Search, Smile, SquareTerminal, Sticker, Sun, Type, X,
 } from '@lucide/vue'
 import { SUPPORTED_LOCALES } from '../i18n'
+import { LINKS } from '../links'
 
 const props = defineProps({ feature: { type: String, required: true } })
 const { t, locale } = useI18n()
@@ -55,7 +56,12 @@ const pickers = {
 
 const picker = computed(() => pickers[props.feature])
 
-const plugins = ['Pipeline Tracer', 'Exception Handler']
+const plugins = [
+  { id: 56, key: 'phone', icon: Phone, color: '#5eead4' },
+  { id: 29, key: 'reminder', icon: AlarmClock, color: 'var(--pink)' },
+  { id: 20, key: 'browser', icon: Globe, color: 'var(--sky)' },
+  { id: 76, key: 'code', icon: CodeXml, color: 'var(--violet)' },
+]
 
 const segmentRows = [
   { text: Type, at: AtSign, reply: Reply, forward: Forward },
@@ -86,6 +92,21 @@ const segmentRows = [
       </span>
     </div>
   </div>
+  <div v-else-if="feature === 'plugin'" class="plugins">
+    <a
+      v-for="{ id, key, icon, color } in plugins"
+      :key="id"
+      class="card"
+      :href="LINKS.plugins + 'plugins/' + id"
+      target="_blank"
+      rel="noopener"
+    >
+      <component :is="icon" class="plugin-icon" :style="{ color }" aria-hidden="true" />
+      <ArrowUpRight class="external" aria-hidden="true" />
+      <strong>{{ label(`plugins.${key}.name`) }}</strong>
+      <span>{{ label(`plugins.${key}.desc`) }}</span>
+    </a>
+  </div>
   <div v-else class="preview" aria-hidden="true">
     <aside>
       <strong>KiraAI</strong>
@@ -100,7 +121,7 @@ const segmentRows = [
         <Download /><BookOpen /><Sun /><LogOut />
       </header>
 
-      <div v-if="feature === 'webui'" class="dashboard">
+      <div class="dashboard">
         <div v-for="stat in stats" :key="stat.key" class="tile stat">
           <div>{{ label(stat.key) }}<strong>{{ stat.value }}</strong></div>
           <component :is="stat.icon" :style="{ color: stat.color }" />
@@ -118,15 +139,6 @@ const segmentRows = [
             <div class="donut"></div>
             <small class="legend">QQ</small>
           </div>
-        </div>
-      </div>
-
-      <div v-else class="settings">
-        <div class="toolbar"><Plus />{{ label(feature) }}</div>
-        <div v-for="plugin in plugins" :key="plugin" class="tile row">
-          <Puzzle />
-          <b>{{ plugin }}</b>
-          <i /><Pencil /><Settings />
         </div>
       </div>
     </div>
@@ -183,7 +195,7 @@ aside strong {
   font-size: 2.9cqw;
 }
 
-aside div, footer, header, .stat, small, .row, .toolbar {
+aside div, footer, header, .stat, small {
   display: flex;
   align-items: center;
   gap: 1.25cqw;
@@ -222,11 +234,11 @@ header {
   border-bottom: 1px solid #ffffff0d;
 }
 
-header strong, .row b {
+header strong {
   margin-right: auto;
 }
 
-.dashboard, .settings {
+.dashboard {
   display: grid;
   padding: 2cqw;
   gap: 1.5cqw;
@@ -387,32 +399,44 @@ small {
   height: 6.5cqw;
 }
 
-.toolbar {
-  width: fit-content;
-  padding: 1cqw 2cqw;
-  border-radius: 1cqw;
-  margin-left: auto;
-  background: #2563eb;
+.plugins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  background: radial-gradient(ellipse, #818cf81a, transparent 72%);
 }
 
-.row {
-  height: 8cqw;
-  gap: 2cqw;
+.plugins .card {
+  position: relative;
+  padding: clamp(14px, 2vw, 26px);
+  outline-offset: 4px;
 }
 
-.row .lucide {
-  color: #94a3b8;
+.plugins .plugin-icon {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
-.row .lucide:first-child {
-  color: #60a5fa;
+.plugins .external {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: var(--text-dim);
 }
 
-.row i {
-  width: 5cqw;
-  height: 2.7cqw;
-  border-radius: 2cqw;
-  background: radial-gradient(circle at 73% 50%, white 1cqw, transparent 1.1cqw), #3b82f6;
+.plugins strong {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+
+.plugins span {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .segments {

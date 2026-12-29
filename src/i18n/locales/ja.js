@@ -29,6 +29,12 @@ export default {
   },
   features: {
     preview: {
+      plugins: {
+        phone: { name: 'Phone Call', desc: 'ブラウザのマイクで AI とリアルタイムに会話' },
+        reminder: { name: 'リマインダー', desc: 'リマインダーを設定し、タスクを管理' },
+        browser: { name: '万能ブラウザ', desc: 'AI がウェブページを閲覧し、リンクを開いてフォームに入力' },
+        code: { name: 'CC Bridge', desc: 'ローカルで Codex や Claude Code を実行' },
+      },
       webui: '概要',
       adapters: {
         title: 'アダプターを追加',
@@ -94,7 +100,7 @@ export default {
       message: {
         tab: 'メッセージ',
         title: '豊富なメッセージ機能',
-        desc: '多彩なメッセージ要素と柔軟な送信メカニズムに対応。テキスト、画像、音声などを自由に組み合わせられます。',
+        desc: 'AI デジタルライフが会話の流れに合わせてテキストや画像、音声などの組み合わせを自ら選び、一つひとつの返信を組み立てます。',
       },
       plugin: {
         tab: 'プラグイン',

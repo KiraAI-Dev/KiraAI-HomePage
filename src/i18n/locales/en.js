@@ -29,6 +29,12 @@ export default {
   },
   features: {
     preview: {
+      plugins: {
+        phone: { name: 'Phone Call', desc: 'Talk to AI live through your browser mic.' },
+        reminder: { name: 'Reminder Plugin', desc: 'Schedule reminders and manage tasks.' },
+        browser: { name: 'All-in-One Browser', desc: 'Let AI browse pages, follow links, and fill out forms.' },
+        code: { name: 'CC Bridge', desc: 'Run Codex and Claude Code locally.' },
+      },
       webui: 'Overview',
       adapters: {
         title: 'Add Adapter',
@@ -94,7 +100,7 @@ export default {
       message: {
         tab: 'Messaging',
         title: 'Rich Messaging',
-        desc: 'Multiple message elements and flexible delivery mechanisms — combine text, images, voice and more at will.',
+        desc: 'Your AI digital life crafts each reply on its own, choosing how to combine text, images, voice, and more to suit the conversation.',
       },
       plugin: {
         tab: 'Plugins',

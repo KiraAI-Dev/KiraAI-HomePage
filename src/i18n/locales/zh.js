@@ -29,6 +29,12 @@ export default {
   },
   features: {
     preview: {
+      plugins: {
+        phone: { name: 'Phone Call', desc: '用浏览器麦克风与 AI 实时通话' },
+        reminder: { name: '主动唤醒', desc: '设置定时提醒，管理待办事项' },
+        browser: { name: '全能浏览器', desc: '让 AI 浏览网页、点击链接、填写表单' },
+        code: { name: 'CC Bridge', desc: '让 AI 调用本地 Codex 和 Claude Code' },
+      },
       webui: '概览',
       adapters: {
         title: '添加适配器',
@@ -94,7 +100,7 @@ export default {
       message: {
         tab: '消息机制',
         title: '丰富的消息机制',
-        desc: '支持多种消息元素与灵活的发送机制，文本、图片、语音等表达方式随心组合。',
+        desc: 'AI 数字生命自主组织每一条回复，根据对话情境决定如何组合文字、图片、语音等消息段。',
       },
       plugin: {
         tab: '插件扩展',
