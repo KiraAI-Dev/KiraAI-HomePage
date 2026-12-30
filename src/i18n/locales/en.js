@@ -1,4 +1,20 @@
 export default {
+  install: {
+    title: 'Install with AI',
+    hint: 'Paste this prompt into an AI assistant with web and terminal access on the target device.',
+    method: 'Deployment method',
+    auto: 'Automatic',
+    local: 'Local',
+    docker: 'Docker',
+    copy: 'Copy prompt',
+    copied: 'Copied',
+    failed: 'Copy failed. Select and copy the prompt above manually.',
+    close: 'Close',
+    guide: 'Deployment guide',
+    autoPrompt: 'Read {url} and follow the guide to install, start and verify KiraAI.',
+    localPrompt: 'Read {url} and install KiraAI locally from source, then start and verify it.',
+    dockerPrompt: 'Read {url} and deploy, start and verify KiraAI with Docker.',
+  },
   meta: {
     title: 'KiraAI — Modular Multi-Platform AI Digital Life',
     description:
@@ -21,7 +37,6 @@ export default {
     subtitle:
       'KiraAI is a modular, multi-platform project that brings a lifelike AI companion to every corner of your daily life.',
     ctaStart: 'Get Started',
-    ctaDocs: 'Read the Docs',
     metaBackend: 'Backend engine',
     metaWebui: 'Web admin UI',
     metaOsValue: 'Win / macOS / Linux',
