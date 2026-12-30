@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import { ArrowRight, ChevronRight } from '@lucide/vue'
 import { LINKS } from '../links.js'
+import AiInstall from './AiInstall.vue'
 
 const { t } = useI18n()
 
@@ -41,7 +42,7 @@ const orbitNodes = [
             {{ t('hero.ctaStart') }}
             <ArrowRight :size="16" :stroke-width="2.4" aria-hidden="true" />
           </a>
-          <a :href="t('docs_url')" target="_blank" rel="noopener" class="btn btn-ghost">{{ t('hero.ctaDocs') }}</a>
+          <AiInstall />
         </div>
 
         <div class="meta">
@@ -313,6 +314,13 @@ const orbitNodes = [
   .node-chip,
   .core-pulse {
     animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .cta :deep(.btn) {
+    width: 100%;
+    justify-content: center;
   }
 }
 

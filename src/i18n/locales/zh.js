@@ -1,4 +1,20 @@
 export default {
+  install: {
+    title: '让 AI 帮我安装',
+    hint: '复制提示词，发送给能联网并操作目标设备终端的 AI 助手。',
+    method: '部署方式',
+    auto: '自动推荐',
+    local: '本地部署',
+    docker: 'Docker',
+    copy: '复制提示词',
+    copied: '已复制',
+    failed: '复制失败，请手动选择上方提示词并复制。',
+    close: '关闭',
+    guide: '查看部署说明',
+    autoPrompt: '请阅读 {url} 并按照其中的指引帮我安装、启动和验证 KiraAI。',
+    localPrompt: '请阅读 {url} 并帮我在本地从源码安装、启动和验证 KiraAI。',
+    dockerPrompt: '请阅读 {url} 并帮我使用 Docker 部署、启动和验证 KiraAI。',
+  },
   meta: {
     title: 'KiraAI — 模块化多平台 AI 数字生命',
     description:
@@ -21,7 +37,6 @@ export default {
     subtitle:
       'KiraAI 是一个模块化、多平台的 AI 数字生命项目，让拟人化的 AI 伙伴出现在你常用的每一个角落。',
     ctaStart: '快速开始',
-    ctaDocs: '阅读文档',
     metaBackend: '后端引擎',
     metaWebui: 'Web 管理界面',
     metaOsValue: 'Win / macOS / Linux',

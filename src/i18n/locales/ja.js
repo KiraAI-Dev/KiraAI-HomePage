@@ -1,4 +1,20 @@
 export default {
+  install: {
+    title: 'AI にインストールを依頼',
+    hint: 'ウェブと対象端末のターミナルを操作できる AI に、プロンプトを貼り付けてください。',
+    method: 'デプロイ方法',
+    auto: '自動選択',
+    local: 'ローカル',
+    docker: 'Docker',
+    copy: 'プロンプトをコピー',
+    copied: 'コピーしました',
+    failed: 'コピーできませんでした。上のプロンプトを選択して手動でコピーしてください。',
+    close: '閉じる',
+    guide: '導入ガイドを見る',
+    autoPrompt: '{url} を読み、手順に従って KiraAI をインストールし、起動と動作確認をしてください。',
+    localPrompt: '{url} を読み、KiraAI をソースからローカルにインストールし、起動と動作確認をしてください。',
+    dockerPrompt: '{url} を読み、Docker で KiraAI をデプロイし、起動と動作確認をしてください。',
+  },
   meta: {
     title: 'KiraAI — モジュール式マルチプラットフォームAIデジタルライフ',
     description:
@@ -21,7 +37,6 @@ export default {
     subtitle:
       'KiraAI は、複数のプラットフォームに対応したモジュール式の AI デジタルライフプロジェクトです。人間らしい AI パートナーを、あなたの日常のあらゆる場面に。',
     ctaStart: 'はじめる',
-    ctaDocs: 'ドキュメントを読む',
     metaBackend: 'バックエンドエンジン',
     metaWebui: 'Web管理画面',
     metaOsValue: 'Win / macOS / Linux',
